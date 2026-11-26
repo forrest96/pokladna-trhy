@@ -430,7 +430,7 @@ function sync(){
   barQty.textContent=dc; barTotal.textContent=fmt(tot);
   cupCount.textContent=cu; sumDeposit.textContent=fmt(dep);
   grandTotal.textContent=fmt(tot); payAmt.textContent=fmt(tot);
-  payBtn.disabled=dc===0;
+  payBtn.disabled=dc===0&&cu===0;
   renderGrid();
   if(orderSheet.classList.contains("open"))renderReceipt();
   save();
@@ -439,7 +439,7 @@ const barQty=document.getElementById("barQty"),barTotal=document.getElementById(
   cupCount=document.getElementById("cupCount"),
   sumDeposit=document.getElementById("sumDeposit"),grandTotal=document.getElementById("grandTotal"),
   payAmt=document.getElementById("payAmt"),payBtn=document.getElementById("payBtn");
-document.getElementById("cupMinus").onclick=()=>{cupsOverride=Math.max(0,cups()-1);sync()};
+document.getElementById("cupMinus").onclick=()=>{cupsOverride=cups()-1;sync()};
 document.getElementById("cupPlus").onclick=()=>{cupsOverride=cups()+1;sync()};
 
 /* ---------- sheets ---------- */
@@ -471,7 +471,7 @@ listEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)ret
 
 /* ---------- pay / storno ---------- */
 payBtn.onclick=()=>{
-  if(!drinkCount())return;
+  if(!drinkCount()&&cups()===0)return;
   sales.push({ts:Date.now(),lines:Object.entries(order).map(([id,q])=>({id,q,p:price(id)})),drinkSum:drinkSum(),cups:cups(),deposit:cups()*DEPOSIT,total:drinkSum()+cups()*DEPOSIT});
   saveSales();
   order={};cupsOverride=null;closeSheets();sync();
@@ -593,3 +593,4 @@ addEventListener("scroll",()=>document.body.classList.toggle("scrolled",(window.
 </script>
 </body>
 </html>
+```[cite: 1]
