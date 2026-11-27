@@ -8,6 +8,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pokladna">
 <meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Pokladna</title>
 <script>try{var _t=localStorage.getItem("vozembouch_theme")||"light";document.documentElement.setAttribute("data-theme",_t)}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -590,7 +593,7 @@ dtReset.onclick=()=>{
 
 load();renderGrid();sync();
 addEventListener("scroll",()=>document.body.classList.toggle("scrolled",(window.scrollY||document.documentElement.scrollTop||0)>2),{passive:true});
+if("serviceWorker"in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})})}
 </script>
 </body>
 </html>
-```[cite: 1]
